@@ -42,8 +42,9 @@ class QuestionPaper(models.Model):
     semester = models.ForeignKey(Semester, on_delete=models.SET_NULL, null=True, blank=True, related_name="question_papers")
     exam_type = models.ForeignKey(ExaminationType, on_delete=models.SET_NULL, null=True, blank=True, related_name="question_papers")
 
-    # File info
-    s3_key = models.CharField(max_length=500)
+    # File info (using django-storages for S3)
+    document = models.FileField(upload_to='approved/question_papers/%Y/%m/', max_length=500, blank=True, null=True)
+    s3_key = models.CharField(max_length=500, blank=True)  # Keep for migration
     file_name = models.CharField(max_length=255)
     file_size = models.PositiveBigIntegerField(default=0)
     mime_type = models.CharField(max_length=100, blank=True)

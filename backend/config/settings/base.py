@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
     "django_filters",
+    "storages",
     # KOMOT apps
     "apps.accounts",
     "apps.schools",
@@ -145,9 +146,19 @@ CELERY_TIMEZONE = TIME_ZONE
 # ── AWS S3 ───────────────────────────────────────────────────────────────────
 AWS_ACCESS_KEY_ID = config("AWS_ACCESS_KEY_ID", default="")
 AWS_SECRET_ACCESS_KEY = config("AWS_SECRET_ACCESS_KEY", default="")
-AWS_S3_BUCKET_NAME = config("AWS_S3_BUCKET_NAME", default="komot-documents")
-AWS_S3_REGION = config("AWS_S3_REGION", default="us-east-1")
-AWS_S3_PRESIGNED_URL_EXPIRY = 3600  # 1 hour
+AWS_STORAGE_BUCKET_NAME = config("AWS_S3_BUCKET_NAME", default="komot-documents")
+AWS_S3_REGION_NAME = config("AWS_S3_REGION", default="us-east-1")
+AWS_S3_CUSTOM_DOMAIN = f'{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com'
+AWS_S3_OBJECT_PARAMETERS = {
+    'CacheControl': 'max-age=86400',
+}
+AWS_DEFAULT_ACL = 'private'
+AWS_S3_FILE_OVERWRITE = False
+AWS_QUERYSTRING_AUTH = True
+AWS_QUERYSTRING_EXPIRE = 3600  # 1 hour for presigned URLs
+
+# Use S3 for media files (uploaded documents)
+DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
 
 # ── File upload limits ───────────────────────────────────────────────────────
 DATA_UPLOAD_MAX_MEMORY_SIZE = 52428800   # 50 MB
