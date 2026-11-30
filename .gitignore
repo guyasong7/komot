@@ -1,0 +1,192 @@
+# ==========================================
+# KOMOT Platform - .gitignore
+# ==========================================
+
+# ==========================================
+# SENSITIVE FILES - NEVER COMMIT
+# ==========================================
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.pub
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+frontend/.env.local
+frontend/.env.production
+
+# AWS Credentials
+.aws/
+*.credentials
+
+# SSH Keys
+id_rsa*
+id_ed25519*
+authorized_keys
+known_hosts
+
+# Server info files
+SERVER_INFO.md
+DEPLOYMENT_SUMMARY.md
+
+# ==========================================
+# LARGE FILES - QUESTIONS/PAPERS
+# ==========================================
+Questions/
+*.zip
+extracted/
+
+# ==========================================
+# PYTHON / DJANGO
+# ==========================================
+venv/
+env/
+ENV/
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+*.log
+*.pot
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+*.db
+instance/
+.webassets-cache
+
+# Django migrations - keep the __init__.py but ignore numbered migrations if needed
+# **/migrations/[0-9]*.py
+
+# Media files
+media/
+staticfiles/
+static_collected/
+
+# ==========================================
+# NODE / NEXT.JS
+# ==========================================
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+.pnp
+.pnp.js
+
+# Production builds
+build/
+dist/
+
+# ==========================================
+# LOGS
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.AppleDouble
+.LSOverride
+._*
+
+# ==========================================
+# IDEs / EDITORS
+# ==========================================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+.venv
+.code-workspace
+*.code-workspace
+
+# ==========================================
+# TESTING
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+*.cover
+.hypothesis/
+.tox/
+.nox/
+
+# ==========================================
+# TEMP FILES
+# ==========================================
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+.cache/
+*.cache
+
+# ==========================================
+# DOCUMENTATION (SENSITIVE)
+# ==========================================
+# Exclude internal deployment docs that may contain IPs/credentials
+**/deployment-notes.md
+**/server-setup.md
+QUICK_REFERENCE.md
+
+# ==========================================
+# KOMOT SPECIFIC
+# ==========================================
+# Scripts with server IPs
+fix-*.sh
+deploy-*.sh
+upload-*.sh
+extract_and_process.sh
+
+# Status updates that might contain sensitive info
+STATUS_UPDATE.md
+QUESTION_PAPER_GUIDE.md

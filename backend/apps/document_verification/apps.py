@@ -1,0 +1,7 @@
+from django.apps import AppConfig
+
+
+class DocumentVerificationConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.document_verification"
+    label = "document_verification"
