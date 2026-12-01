@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { FiUpload, FiSearch, FiFilter, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText, FiLock, FiTrash2, FiPlus } from "react-icons/fi";
+import { useEffect, useState, useRef, lazy, Suspense } from "react";
+import { FiUpload, FiSearch, FiFilter, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText, FiLock, FiTrash2 } from "react-icons/fi";
 import { questionBankApi, schoolsApi } from "@/lib/api/endpoints";
 import type { QuestionPaper, School } from "@/types/api";
 import { toast } from "sonner";
 import { useStaggerIn } from "@/lib/animations";
+
+const PDFViewer = lazy(() => import("@/components/PDFViewer"));
 
 type UploadEntry = {
   id: string;
@@ -725,41 +727,41 @@ export default function PastQuestionsPage() {
         </div>
       )}
 
-      {/* ── PDF Viewer Modal ── */}
-      {previewPaper && (
-        <div className="fixed inset-0 z-50 flex flex-col" style={{ backgroundColor: "rgba(0,0,0,0.92)" }}>
-          <div className="flex items-center justify-between px-6 py-3 flex-shrink-0" style={{ backgroundColor: "#1E293B", borderBottom: "1px solid #334155" }}>
-            <div className="min-w-0">
-              <p className="text-xs font-bold tracking-widest uppercase" style={{ color: "#16A34A" }}>{previewPaper.course_code || "N/A"}</p>
-              <h3 className="font-bold text-white text-sm truncate">{previewPaper.course_title || "Untitled Paper"}</h3>
-            </div>
-            <button onClick={() => { setPreviewPaper(null); setPreviewUrl(null); }} className="ml-4 flex-shrink-0 p-2 rounded-lg transition-colors" style={{ color: "#94A3B8" }}>
-              <FiX className="w-5 h-5" />
-            </button>
+      {/* ── Custom PDF Viewer (canvas-based, no download) ── */}
+      {previewPaper && previewUrl && (
+        <Suspense fallback={
+          <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ backgroundColor: "#0F172A" }}>
+            <div className="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin" />
           </div>
-          <div className="flex-1 overflow-hidden relative">
-            {previewLoading && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin" />
-              </div>
-            )}
-            {previewUrl && !previewLoading && (
-              <iframe
-                src={`${previewUrl}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`}
-                className="w-full h-full"
-                style={{ border: "none" }}
-                title="Paper viewer"
-                allowFullScreen
-              />
-            )}
-            {!previewUrl && !previewLoading && (
-              <div className="flex items-center justify-center h-full">
-                <div className="text-center">
-                  <FiFileText className="w-16 h-16 mx-auto mb-4" style={{ color: "#475569" }} />
-                  <p className="font-medium" style={{ color: "#94A3B8" }}>Preview unavailable</p>
-                </div>
-              </div>
-            )}
+        }>
+          <PDFViewer
+            url={previewUrl}
+            title={previewPaper.course_title || "Untitled Paper"}
+            courseCode={previewPaper.course_code || undefined}
+            onClose={() => { setPreviewPaper(null); setPreviewUrl(null); }}
+          />
+        </Suspense>
+      )}
+
+      {/* Loading state while fetching URL */}
+      {previewPaper && previewLoading && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ backgroundColor: "#0F172A" }}>
+          <div className="text-center">
+            <div className="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-sm" style={{ color: "#94A3B8" }}>Loading paper…</p>
+          </div>
+        </div>
+      )}
+
+      {/* Error state */}
+      {previewPaper && !previewLoading && !previewUrl && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ backgroundColor: "#0F172A" }}>
+          <div className="text-center">
+            <FiFileText className="w-16 h-16 mx-auto mb-4" style={{ color: "#475569" }} />
+            <p className="font-semibold text-white mb-2">Could not load paper</p>
+            <button onClick={() => setPreviewPaper(null)} className="mt-4 px-4 py-2 rounded-xl text-sm" style={{ backgroundColor: "#334155", color: "#CBD5E1" }}>
+              Close
+            </button>
           </div>
         </div>
       )}
