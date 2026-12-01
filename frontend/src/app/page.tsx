@@ -1,157 +1,177 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { FiArrowRight, FiUsers, FiBookOpen, FiFileText, FiCalendar, FiZap, FiCheckCircle } from "react-icons/fi";
-import Navigation from "@/components/Navigation";
-import {
-  useStaggerIn,
-  useHeroTextSequence,
-  useSlideUp,
-  heroBackgroundPatterns,
-  useCardRevealOnScroll,
-  useCardHover,
-} from "@/lib/animations";
+import Image from "next/image";
+import { FiArrowRight, FiUsers, FiBookOpen, FiFileText, FiCalendar, FiZap, FiCheckCircle, FiMail, FiPhone, FiMapPin } from "react-icons/fi";
+
+const partners = [
+  { name: "CUIB IT Club", logo: "/partners/cuib-it-club.png" },
+  { name: "CUIB", logo: "/partners/cuib.png" },
+  { name: "Economy of Communion", logo: "/partners/eoc.png" },
+  { name: "Koraa", logo: "/partners/koraa.png" },
+  { name: "SIA Market Space", logo: "/partners/sia.png" },
+];
+
+// Duplicate for seamless infinite loop
+const marqueeItems = [...partners, ...partners, ...partners];
+
+const features = [
+  {
+    icon: FiFileText,
+    title: "Past Questions",
+    description: "A growing archive of exam papers from every department, searchable by course code and year.",
+    color: "#166534",
+    bg: "#F0FDF4",
+  },
+  {
+    icon: FiBookOpen,
+    title: "Student Guides",
+    description: "Step-by-step walkthroughs for registration, fee receipts, results and campus platforms.",
+    color: "#16A34A",
+    bg: "#DCFCE7",
+  },
+  {
+    icon: FiCalendar,
+    title: "Academic Updates",
+    description: "Timetables, academic calendars, deadlines and announcements in one organized feed.",
+    color: "#D97706",
+    bg: "#FFF7ED",
+  },
+  {
+    icon: FiZap,
+    title: "Built for Speed",
+    description: "Find, preview and download any resource in seconds. No clutter, no dead links.",
+    color: "#475569",
+    bg: "#F1F5F9",
+  },
+];
+
+const footerLinks = {
+  Platform: [
+    { label: "Past Questions", href: "/dashboard/past-questions" },
+    { label: "Student Guides", href: "/dashboard/guides" },
+    { label: "Academic Updates", href: "/dashboard/academic-updates" },
+  ],
+  Account: [
+    { label: "Sign Up", href: "/auth/register" },
+    { label: "Sign In", href: "/auth/login" },
+    { label: "My Profile", href: "/dashboard/profile" },
+  ],
+  University: [
+    { label: "CUIB Official Site", href: "https://cuib-cameroon.org", target: "_blank" },
+    { label: "Student Portal", href: "https://cuib-cameroon.org", target: "_blank" },
+  ],
+};
 
 export default function HomePage() {
-  const heroContentRef = useRef<HTMLDivElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const searchCardRef = useRef<HTMLDivElement>(null);
-  const featuresRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-
-  useStaggerIn(heroContentRef, "[data-animate]");
-  useHeroTextSequence(headlineRef);
-  useSlideUp(searchCardRef, { delay: 0.8, duration: 0.9, distance: 100 });
-  useCardRevealOnScroll(featuresRef, "[data-card]");
-  useStaggerIn(ctaRef, "[data-animate]", { delay: 0.1 });
-
-  const hover = useCardHover(4);
-
-  const features = [
-    {
-      icon: FiFileText,
-      title: "Past Questions",
-      description: "A growing archive of exam papers from every department, searchable by course code and year.",
-      color: "#166534",
-      bg: "#F0FDF4",
-    },
-    {
-      icon: FiBookOpen,
-      title: "Student Guides",
-      description: "Step-by-step walkthroughs for registration, fee receipts, results and campus platforms.",
-      color: "#16A34A",
-      bg: "#DCFCE7",
-    },
-    {
-      icon: FiCalendar,
-      title: "Academic Updates",
-      description: "Timetables, academic calendars, deadlines and announcements in one organized feed.",
-      color: "#D97706",
-      bg: "#FFF7ED",
-    },
-    {
-      icon: FiZap,
-      title: "Built for Speed",
-      description: "Find, preview and download any resource in seconds. No clutter, no dead links.",
-      color: "#475569",
-      bg: "#F1F5F9",
-    },
-  ];
-
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#FFFFFF" }}>
       {/* ============ HERO ============ */}
       <section
         className="relative min-h-screen flex flex-col overflow-hidden"
-        style={{
-          background: "linear-gradient(160deg, #14532D 0%, #166534 45%, #15803D 100%)",
-        }}
+        style={{ background: "linear-gradient(160deg, #14532D 0%, #166534 45%, #15803D 100%)" }}
       >
-        {/* Animated background pattern */}
-        <div className="absolute inset-0 opacity-[0.35]" aria-hidden="true">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: heroBackgroundPatterns.dots,
-              backgroundSize: "32px 32px",
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: heroBackgroundPatterns.grid,
-              backgroundSize: "64px 64px",
-            }}
-          />
-        </div>
-
-        {/* Soft glow accents */}
+        {/* Background dot pattern */}
         <div
-          className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full"
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Glow accents */}
+        <div
+          className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full pointer-events-none"
           style={{ background: "radial-gradient(circle, rgba(22,163,74,0.25), transparent 65%)" }}
           aria-hidden="true"
         />
-        <div
-          className="absolute -bottom-48 -left-32 w-[460px] h-[460px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(217,119,6,0.12), transparent 65%)" }}
-          aria-hidden="true"
-        />
 
-        <Navigation />
-
-        {/* Hero Content */}
-        <div
-          className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pb-24"
-          ref={heroContentRef}
-        >
-          <div className="max-w-4xl mx-auto text-center space-y-8">
-            {/* Eyebrow badge */}
-            <div data-animate>
-              <span
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase"
-                style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#DCFCE7", letterSpacing: "0.1em" }}
+        {/* ── Navbar (wider) ── */}
+        <nav className="relative z-10 w-full px-6 py-5">
+          <div className="max-w-6xl mx-auto flex items-center justify-between">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2.5">
+              <div
+                className="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-white text-base"
+                style={{ backgroundColor: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)" }}
               >
-                <FiCheckCircle className="w-3.5 h-3.5" />
-                Powered by CUIB IT Club
-              </span>
+                K
+              </div>
+              <span className="font-bold text-white text-lg tracking-tight">KOMOT</span>
+            </Link>
+
+            {/* Nav links — hidden on mobile */}
+            <div className="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+              {["Past Questions", "Student Guides", "Academic Updates"].map((item) => (
+                <Link
+                  key={item}
+                  href={item === "Past Questions" ? "/dashboard/past-questions" : item === "Student Guides" ? "/dashboard/guides" : "/dashboard/academic-updates"}
+                  className="hover:text-white transition-colors duration-200"
+                >
+                  {item}
+                </Link>
+              ))}
             </div>
 
-            {/* Headline — words animate in sequence */}
-            <h1
-              ref={headlineRef}
-              className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tight"
-              style={{ fontFamily: "var(--font-jakarta)" }}
+            {/* CTA */}
+            <div className="flex items-center gap-3">
+              <Link
+                href="/auth/login"
+                className="hidden md:block text-sm font-semibold text-white/90 hover:text-white transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/auth/register"
+                className="text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 hover:shadow-lg hover:-translate-y-px cursor-pointer"
+                style={{ backgroundColor: "#16A34A", color: "#FFFFFF", boxShadow: "0 4px 14px rgba(22,163,74,0.4)" }}
+              >
+                Get Started
+              </Link>
+            </div>
+          </div>
+        </nav>
+
+        {/* Hero Content */}
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pb-32 pt-8">
+          <div className="max-w-4xl mx-auto text-center space-y-8">
+            {/* Badge */}
+            <span
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase"
+              style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#DCFCE7" }}
             >
-              <span data-word className="inline-block">Master</span>{" "}
-              <span data-word className="inline-block">What</span>{" "}
-              <span data-word className="inline-block">Works</span>{" "}
-              <span data-word className="inline-block">in</span>{" "}
+              <FiCheckCircle className="w-3.5 h-3.5" />
+              Powered by CUIB IT Club
+            </span>
+
+            {/* Headline */}
+            <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tight">
+              Master What Works{" "}
+              <br className="hidden md:block" />
+              in{" "}
               <span
-                data-word
-                className="inline-block bg-white/15 backdrop-blur-sm px-5 py-1.5 rounded-2xl border border-white/20"
+                className="inline-block px-5 py-1.5 rounded-2xl border border-white/20"
+                style={{ backgroundColor: "rgba(255,255,255,0.15)", backdropFilter: "blur(6px)" }}
               >
                 Schools.
               </span>
             </h1>
 
             {/* Subtext */}
-            <p data-animate className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto">
+            <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto">
               Your ultimate companion on the road to a{" "}
-              <Link
-                href="#explore"
-                className="underline decoration-2 underline-offset-4 hover:text-white transition-colors"
-                style={{ textDecorationColor: "#D97706" }}
-              >
+              <Link href="#" className="underline underline-offset-4 hover:text-white transition-colors" style={{ textDecorationColor: "#D97706" }}>
                 5.0 CGPA.
               </Link>
             </p>
 
             {/* CTA Buttons */}
-            <div data-animate className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
               <Link
-                href="#explore"
-                className="inline-flex items-center gap-2 bg-white px-8 py-3.5 rounded-full font-semibold text-base transition-all duration-200 cursor-pointer hover:shadow-2xl hover:-translate-y-0.5"
+                href="/auth/register"
+                className="inline-flex items-center gap-2 bg-white px-8 py-3.5 rounded-full font-semibold text-base transition-all duration-200 hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
                 style={{ color: "#166534", boxShadow: "0 10px 30px rgba(0,0,0,0.18)" }}
               >
                 <FiBookOpen className="w-5 h-5" />
@@ -159,7 +179,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-2 text-white px-8 py-3.5 rounded-full font-semibold text-base transition-all duration-200 cursor-pointer hover:shadow-2xl hover:-translate-y-0.5 hover:brightness-110"
+                className="inline-flex items-center gap-2 text-white px-8 py-3.5 rounded-full font-semibold text-base transition-all duration-200 hover:shadow-2xl hover:-translate-y-0.5 hover:brightness-110 cursor-pointer"
                 style={{ backgroundColor: "#16A34A", boxShadow: "0 10px 30px rgba(22,163,74,0.35)" }}
               >
                 Start Learning Free
@@ -169,103 +189,130 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Floating Search Card */}
-        <div className="relative z-10 px-4 pb-14" ref={searchCardRef}>
+        {/* ── Floating Search Card (from screenshot) ── */}
+        <div className="relative z-10 px-4 pb-0">
           <div
-            className="max-w-3xl mx-auto rounded-3xl p-6 md:p-8 -mb-14"
+            className="max-w-3xl mx-auto rounded-t-3xl p-6 md:p-8"
             style={{
               backgroundColor: "#FFFFFF",
-              boxShadow: "0 24px 70px rgba(20,83,45,0.28), 0 6px 20px rgba(0,0,0,0.08)",
+              boxShadow: "0 -8px 40px rgba(20,83,45,0.2), 0 24px 60px rgba(0,0,0,0.12)",
             }}
           >
-            {/* Community Badge */}
-            <div className="flex items-center gap-2 text-sm mb-6">
-              <FiUsers className="w-5 h-5" style={{ color: "#166534" }} />
-              <span className="font-medium tracking-wide" style={{ color: "#475569" }}>
-                COMMUNITY
-              </span>
-              <span className="font-bold" style={{ color: "#166534" }}>
-                25k+ Active
-              </span>
-            </div>
-
-            {/* Category pills */}
-            <div className="space-y-4">
-              <div className="flex flex-wrap gap-2 mb-4">
-                {["Exam Prep", "University", "Guides"].map((cat) => (
-                  <button
+            {/* Top row: community badge + category pills */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+              <div className="flex items-center gap-2 text-sm">
+                <FiUsers className="w-5 h-5" style={{ color: "#166534" }} />
+                <span className="font-semibold tracking-wide" style={{ color: "#475569" }}>COMMUNITY</span>
+                <span className="font-bold" style={{ color: "#166534" }}>25k+ Active</span>
+              </div>
+              <div className="flex gap-2">
+                {["Exam Prep", "University"].map((cat) => (
+                  <span
                     key={cat}
-                    className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer"
-                    style={{ backgroundColor: "#F1F5F9", color: "#475569" }}
-                    onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.backgroundColor = "#DCFCE7";
-                      (e.currentTarget as HTMLElement).style.color = "#166534";
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.backgroundColor = "#F1F5F9";
-                      (e.currentTarget as HTMLElement).style.color = "#475569";
-                    }}
+                    className="px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all duration-200"
+                    style={{ backgroundColor: "#F1F5F9", color: "#475569", border: "1px solid #E2E8F0" }}
                   >
                     {cat}
-                  </button>
+                  </span>
                 ))}
               </div>
+            </div>
 
-              {/* Search bar */}
-              <form
-                className="flex flex-col sm:flex-row gap-3"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <div className="flex-1 relative">
-                  <input
-                    type="text"
-                    placeholder="Search your school materials..."
-                    aria-label="Search materials"
-                    className="w-full px-6 py-4 rounded-2xl text-base focus:outline-none focus:ring-2 focus:ring-offset-0"
-                    style={{
-                      backgroundColor: "#F8FAFC",
-                      border: "1px solid #E2E8F0",
-                      color: "#1E293B",
-                    }}
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="px-8 py-4 rounded-2xl font-semibold text-base flex items-center justify-center gap-2 whitespace-nowrap transition-all duration-200 cursor-pointer hover:brightness-110"
+            {/* Search bar */}
+            <div className="flex gap-3">
+              <div className="flex-1 relative">
+                <input
+                  type="text"
+                  placeholder="Search your school materials..."
+                  className="w-full px-6 py-4 rounded-2xl text-base focus:outline-none focus:ring-2"
                   style={{
-                    backgroundColor: "#166534",
-                    color: "#FFFFFF",
-                    boxShadow: "0 6px 20px rgba(22,101,52,0.30)",
+                    backgroundColor: "#F8FAFC",
+                    border: "1px solid #E2E8F0",
+                    color: "#1E293B",
                   }}
-                >
-                  Find Now
-                  <FiArrowRight className="w-5 h-5" />
-                </button>
-              </form>
+                />
+              </div>
+              <button
+                className="px-7 py-4 rounded-2xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap transition-all duration-200 hover:brightness-110 cursor-pointer"
+                style={{ backgroundColor: "#166534", color: "#FFFFFF", boxShadow: "0 4px 16px rgba(22,101,52,0.3)" }}
+              >
+                Find Now
+                <FiArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
       </section>
 
+      {/* ============ PARTNERS MARQUEE ============ */}
+      <section className="py-14" style={{ backgroundColor: "#FFFFFF", borderBottom: "1px solid #F1F5F9" }}>
+        <div className="max-w-6xl mx-auto px-4 mb-8 text-center">
+          <p className="text-sm font-semibold tracking-widest uppercase" style={{ color: "#94A3B8" }}>
+            Trusted by our partners
+          </p>
+        </div>
+
+        {/* Marquee container */}
+        <div className="relative overflow-hidden">
+          {/* Fade masks */}
+          <div
+            className="absolute left-0 top-0 h-full w-24 z-10 pointer-events-none"
+            style={{ background: "linear-gradient(to right, #FFFFFF, transparent)" }}
+          />
+          <div
+            className="absolute right-0 top-0 h-full w-24 z-10 pointer-events-none"
+            style={{ background: "linear-gradient(to left, #FFFFFF, transparent)" }}
+          />
+
+          {/* Scrolling track */}
+          <div
+            className="flex gap-16 items-center"
+            style={{
+              animation: "marquee 25s linear infinite",
+              width: "max-content",
+            }}
+          >
+            {marqueeItems.map((partner, idx) => (
+              <div
+                key={idx}
+                className="flex-shrink-0 h-14 flex items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                style={{ minWidth: "120px" }}
+              >
+                <Image
+                  src={partner.logo}
+                  alt={partner.name}
+                  width={100}
+                  height={48}
+                  style={{ objectFit: "contain", maxHeight: "48px", width: "auto" }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <style jsx>{`
+          @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-100% / 3)); }
+          }
+        `}</style>
+      </section>
+
       {/* ============ FEATURES ============ */}
-      <section className="pt-32 pb-24" style={{ backgroundColor: "#F8FAFC" }} ref={featuresRef}>
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+      <section className="py-24" style={{ backgroundColor: "#F8FAFC" }}>
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-14">
             <span
               className="inline-block text-xs font-bold tracking-widest uppercase mb-3"
-              style={{ color: "#16A34A", letterSpacing: "0.12em" }}
+              style={{ color: "#16A34A" }}
             >
               WHY KOMOT
             </span>
-            <h2
-              className="text-3xl md:text-4xl font-bold tracking-tight mb-4"
-              style={{ color: "#1E293B", fontFamily: "var(--font-jakarta)" }}
-            >
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4" style={{ color: "#1E293B" }}>
               Everything You Need to Excel at CUIB
             </h2>
             <p className="text-lg" style={{ color: "#64748B" }}>
-              Access past questions, reference materials, student guides, and document
-              scanning — all in one place.
+              Access past questions, reference materials, and student guides — all in one place.
             </p>
           </div>
 
@@ -273,13 +320,19 @@ export default function HomePage() {
             {features.map((f) => (
               <div
                 key={f.title}
-                data-card
-                {...hover}
-                className="rounded-2xl p-6 cursor-pointer"
+                className="rounded-2xl p-6 cursor-pointer transition-all duration-200 hover:-translate-y-1"
                 style={{
                   backgroundColor: "#FFFFFF",
                   border: "1px solid #E2E8F0",
                   boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 24px rgba(0,0,0,0.10)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "#DCFCE7";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 3px rgba(0,0,0,0.05)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "#E2E8F0";
                 }}
               >
                 <div
@@ -288,10 +341,7 @@ export default function HomePage() {
                 >
                   <f.icon className="w-6 h-6" style={{ color: f.color }} />
                 </div>
-                <h3
-                  className="font-bold text-lg mb-2 tracking-tight"
-                  style={{ color: "#1E293B", fontFamily: "var(--font-jakarta)" }}
-                >
+                <h3 className="font-bold text-lg mb-2 tracking-tight" style={{ color: "#1E293B" }}>
                   {f.title}
                 </h3>
                 <p className="text-sm leading-relaxed" style={{ color: "#475569" }}>
@@ -303,25 +353,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ CTA ============ */}
-      <section className="py-20" style={{ backgroundColor: "#FFFFFF" }} ref={ctaRef}>
+      {/* ============ CTA BANNER ============ */}
+      <section className="py-20" style={{ backgroundColor: "#FFFFFF" }}>
         <div className="max-w-5xl mx-auto px-4">
           <div
             className="rounded-3xl p-10 md:p-16 text-center relative overflow-hidden"
-            style={{
-              background: "linear-gradient(135deg, #14532D 0%, #166534 60%, #15803D 100%)",
-            }}
+            style={{ background: "linear-gradient(135deg, #14532D 0%, #166534 60%, #15803D 100%)" }}
           >
             <div
               className="absolute inset-0 opacity-20"
-              style={{ backgroundImage: heroBackgroundPatterns.dots, backgroundSize: "24px 24px" }}
+              style={{
+                backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
+              }}
               aria-hidden="true"
             />
-            <div className="relative z-10 space-y-6" data-animate>
-              <h2
-                className="text-3xl md:text-4xl font-extrabold text-white tracking-tight"
-                style={{ fontFamily: "var(--font-jakarta)" }}
-              >
+            <div className="relative z-10 space-y-6">
+              <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
                 Ready to make university life easier?
               </h2>
               <p className="text-white/85 text-lg max-w-xl mx-auto">
@@ -329,7 +377,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-2 bg-white text-base font-semibold px-8 py-3.5 rounded-full transition-all duration-200 cursor-pointer hover:shadow-2xl hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 bg-white text-base font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
                 style={{ color: "#166534", boxShadow: "0 10px 30px rgba(0,0,0,0.2)" }}
               >
                 Create your free account
@@ -340,30 +388,72 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-10" style={{ backgroundColor: "#F8FAFC" }}>
-        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div
-              className="w-8 h-8 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: "#166534" }}
-            >
-              <span
-                className="text-white font-bold text-sm"
-                style={{ fontFamily: "var(--font-jakarta)" }}
-              >
-                K
-              </span>
+      {/* ============ PREMIUM FOOTER ============ */}
+      <footer style={{ backgroundColor: "#0F172A" }}>
+        {/* Top footer */}
+        <div className="max-w-6xl mx-auto px-4 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
+            {/* Brand column */}
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-2.5 mb-5">
+                <div
+                  className="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-white text-base"
+                  style={{ backgroundColor: "#166534" }}
+                >
+                  K
+                </div>
+                <span className="font-bold text-white text-lg tracking-tight">KOMOT</span>
+              </div>
+              <p className="text-sm leading-relaxed mb-6" style={{ color: "#94A3B8" }}>
+                The centralized digital platform for CUIB students. Access past questions, guides, and academic resources in one place.
+              </p>
+              <div className="space-y-2.5 text-sm" style={{ color: "#64748B" }}>
+                <div className="flex items-center gap-2">
+                  <FiMapPin className="w-4 h-4 flex-shrink-0" style={{ color: "#16A34A" }} />
+                  <span>Catholic University Institute of Buea, Cameroon</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <FiMail className="w-4 h-4 flex-shrink-0" style={{ color: "#16A34A" }} />
+                  <span>hello@komot.online</span>
+                </div>
+              </div>
             </div>
-            <span
-              className="font-bold tracking-tight"
-              style={{ color: "#1E293B", fontFamily: "var(--font-jakarta)" }}
-            >
-              KOMOT
-            </span>
+
+            {/* Link columns */}
+            {Object.entries(footerLinks).map(([title, links]) => (
+              <div key={title}>
+                <h4 className="font-semibold text-sm uppercase tracking-widest mb-5" style={{ color: "#CBD5E1", letterSpacing: "0.1em" }}>
+                  {title}
+                </h4>
+                <ul className="space-y-3">
+                  {links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        target={(link as any).target}
+                        className="text-sm transition-colors duration-200 hover:text-white"
+                        style={{ color: "#64748B" }}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-          <p className="text-sm" style={{ color: "#64748B" }}>
-            © {new Date().getFullYear()} CUIB IT Club. Make university life easier.
+        </div>
+
+        {/* Divider */}
+        <div className="border-t" style={{ borderColor: "#1E293B" }} />
+
+        {/* Bottom bar */}
+        <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-sm" style={{ color: "#475569" }}>
+            © {new Date().getFullYear()} CUIB IT Club. All rights reserved.
+          </p>
+          <p className="text-sm" style={{ color: "#475569" }}>
+            Make university life easier. 🎓
           </p>
         </div>
       </footer>
