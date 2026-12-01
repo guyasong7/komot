@@ -33,15 +33,11 @@ export default function AcademicUpdatesPage() {
     }
   };
 
-  const getPriorityColor = (priority: string) => {
-    switch (priority?.toLowerCase()) {
-      case "high":
-        return { bg: "#FEF2F2", border: "#FECACA", text: "#991B1B" };
-      case "medium":
-        return { bg: "#FFFBEB", border: "#FDE68A", text: "#92400E" };
-      default:
-        return { bg: "#F0F9FF", border: "#BAE6FD", text: "#075985" };
+  const getPriorityColor = (isPinned: boolean) => {
+    if (isPinned) {
+      return { bg: "#FEF2F2", border: "#FECACA", text: "#991B1B", label: "Pinned" };
     }
+    return { bg: "#F0F9FF", border: "#BAE6FD", text: "#075985", label: "Notice" };
   };
 
   if (loading) {
@@ -93,7 +89,7 @@ export default function AcademicUpdatesPage() {
         ) : (
           <div className="space-y-4">
             {announcements.map((announcement) => {
-              const priorityStyle = getPriorityColor(announcement.priority);
+              const priorityStyle = getPriorityColor(announcement.is_pinned);
 
               return (
                 <div
@@ -113,11 +109,13 @@ export default function AcademicUpdatesPage() {
                             border: `1px solid ${priorityStyle.border}`,
                           }}
                         >
-                          {announcement.priority || "Normal"}
+                          {priorityStyle.label}
                         </span>
-                        <span className="text-xs" style={{ color: "#94A3B8" }}>
-                          {announcement.category || "General"}
-                        </span>
+                        {announcement.category_name && (
+                          <span className="text-xs" style={{ color: "#94A3B8" }}>
+                            {announcement.category_name}
+                          </span>
+                        )}
                       </div>
                       <h3
                         className="font-bold text-lg leading-tight"
@@ -129,7 +127,7 @@ export default function AcademicUpdatesPage() {
                   </div>
 
                   <p className="text-sm leading-relaxed mb-4" style={{ color: "#475569" }}>
-                    {announcement.content}
+                    {announcement.body}
                   </p>
 
                   <div className="flex items-center gap-4 text-xs" style={{ color: "#64748B" }}>
@@ -145,12 +143,6 @@ export default function AcademicUpdatesPage() {
                           : "Recent"}
                       </span>
                     </div>
-                    {announcement.author && (
-                      <>
-                        <span>•</span>
-                        <span>By {announcement.author}</span>
-                      </>
-                    )}
                   </div>
                 </div>
               );

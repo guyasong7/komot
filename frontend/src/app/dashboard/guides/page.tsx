@@ -128,7 +128,7 @@ export default function StudentGuidesPage() {
                       </div>
                     </div>
                     <p className="text-sm leading-relaxed" style={{ color: "#64748B" }}>
-                      {guide.description}
+                      {guide.short_description}
                     </p>
                   </div>
                   <FiArrowRight

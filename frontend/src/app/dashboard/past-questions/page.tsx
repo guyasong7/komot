@@ -293,9 +293,9 @@ export default function PastQuestionsPage() {
 
                 <div className="space-y-2 mb-4">
                   <div className="flex items-center gap-2 text-xs" style={{ color: "#64748B" }}>
-                    <span>Year: {paper.year || "N/A"}</span>
+                    <span>Year: {paper.academic_year_name || "N/A"}</span>
                     <span>•</span>
-                    <span>Semester: {paper.semester || "N/A"}</span>
+                    <span>Semester: {paper.semester_name || "N/A"}</span>
                   </div>
                   <p className="text-xs" style={{ color: "#94A3B8" }}>
                     {paper.school_name || "No school"} • {paper.department_name || "No department"}
