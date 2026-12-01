@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { FiUpload, FiSearch, FiFilter, FiDownload, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText, FiChevronDown } from "react-icons/fi";
+import { FiUpload, FiSearch, FiFilter, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText, FiLock } from "react-icons/fi";
 import { questionBankApi, schoolsApi } from "@/lib/api/endpoints";
 import type { QuestionPaper, School, Department } from "@/types/api";
 import { toast } from "sonner";
@@ -13,6 +13,9 @@ export default function PastQuestionsPage() {
   const [loading, setLoading] = useState(true);
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const [filterModalOpen, setFilterModalOpen] = useState(false);
+  const [previewPaper, setPreviewPaper] = useState<QuestionPaper | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
   const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [extracting, setExtracting] = useState(false);
   const [checkingDuplicate, setCheckingDuplicate] = useState(false);
@@ -278,6 +281,21 @@ export default function PastQuestionsPage() {
     setExtractedMetadata(null);
   };
 
+  const handlePreview = async (paper: QuestionPaper) => {
+    setPreviewPaper(paper);
+    setPreviewLoading(true);
+    setPreviewUrl(null);
+    try {
+      const result = await questionBankApi.downloadPaper(paper.id);
+      setPreviewUrl(result.url);
+    } catch (error) {
+      toast.error("Could not load preview");
+      setPreviewPaper(null);
+    } finally {
+      setPreviewLoading(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen p-6" style={{ backgroundColor: "#F8FAFC" }}>
@@ -441,19 +459,20 @@ export default function PastQuestionsPage() {
 
                 <div className="flex items-center gap-2">
                   <button
-                    className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors"
-                    style={{ backgroundColor: "#F0FDF4", color: "#166534", border: "1px solid #DCFCE7" }}
-                  >
-                    <FiEye className="w-4 h-4" />
-                    Preview
-                  </button>
-                  <button
+                    onClick={() => handlePreview(paper)}
                     className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors"
                     style={{ backgroundColor: "#166534", color: "#FFFFFF" }}
                   >
-                    <FiDownload className="w-4 h-4" />
-                    Download
+                    <FiEye className="w-4 h-4" />
+                    View Paper
                   </button>
+                  <div
+                    className="flex items-center justify-center px-3 py-2 rounded-lg text-xs"
+                    style={{ backgroundColor: "#F1F5F9", color: "#94A3B8" }}
+                    title="Downloading is disabled"
+                  >
+                    <FiLock className="w-3.5 h-3.5" />
+                  </div>
                 </div>
               </div>
             ))}
@@ -723,6 +742,98 @@ export default function PastQuestionsPage() {
               >
                 Cancel
               </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ── PDF Preview Modal (view-only, no download/screenshot) ── */}
+      {previewPaper && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col"
+          style={{ backgroundColor: "rgba(0,0,0,0.85)" }}
+        >
+          {/* Protected styles: block print, selection, right-click */}
+          <style>{`
+            .pdf-protected-viewer {
+              user-select: none;
+              -webkit-user-select: none;
+              pointer-events: none;
+            }
+            @media print {
+              body * { visibility: hidden !important; }
+            }
+          `}</style>
+
+          {/* Top bar */}
+          <div
+            className="flex items-center justify-between px-6 py-4 border-b flex-shrink-0"
+            style={{ backgroundColor: "#1E293B", borderColor: "#334155" }}
+          >
+            <div>
+              <p className="text-xs font-bold tracking-widest uppercase mb-0.5" style={{ color: "#16A34A" }}>
+                {previewPaper.course_code || "N/A"}
+              </p>
+              <h3 className="font-bold text-white text-base">
+                {previewPaper.course_title || "Untitled Paper"}
+              </h3>
+            </div>
+            <div className="flex items-center gap-3">
+              <div
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium"
+                style={{ backgroundColor: "rgba(239,68,68,0.15)", color: "#FCA5A5" }}
+              >
+                <FiLock className="w-3.5 h-3.5" />
+                View only — no download
+              </div>
+              <button
+                onClick={() => { setPreviewPaper(null); setPreviewUrl(null); }}
+                className="p-2 rounded-lg transition-colors"
+                style={{ color: "#94A3B8" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#FFFFFF"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "#94A3B8"; }}
+              >
+                <FiX className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Viewer */}
+          <div
+            className="flex-1 overflow-hidden relative"
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            {previewLoading && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin" />
+              </div>
+            )}
+
+            {previewUrl && !previewLoading && (
+              <>
+                {/* Transparent overlay blocks right-click save and drag */}
+                <div
+                  className="absolute inset-0 z-10"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
+                  style={{ cursor: "not-allowed" }}
+                />
+                <iframe
+                  src={`${previewUrl}#toolbar=0&navpanes=0&scrollbar=1&view=FitH`}
+                  className="pdf-protected-viewer w-full h-full"
+                  style={{ border: "none", pointerEvents: "none" }}
+                  title="Paper preview"
+                />
+              </>
+            )}
+
+            {!previewUrl && !previewLoading && (
+              <div className="flex items-center justify-center h-full">
+                <div className="text-center">
+                  <FiFileText className="w-16 h-16 mx-auto mb-4" style={{ color: "#475569" }} />
+                  <p className="font-medium" style={{ color: "#94A3B8" }}>Preview unavailable</p>
+                </div>
+              </div>
             )}
           </div>
         </div>
