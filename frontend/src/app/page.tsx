@@ -88,9 +88,17 @@ export default function HomePage() {
           aria-hidden="true"
         />
 
-        {/* ── Navbar (wider) ── */}
+        {/* ── Navbar (wider, centered pill) ── */}
         <nav className="relative z-10 w-full px-6 py-5">
-          <div className="max-w-6xl mx-auto flex items-center justify-between">
+          <div className="max-w-6xl mx-auto">
+            <div
+              className="flex items-center justify-between px-6 py-3 rounded-full"
+              style={{
+                backgroundColor: "rgba(255,255,255,0.12)",
+                backdropFilter: "blur(12px)",
+                border: "1px solid rgba(255,255,255,0.25)",
+              }}
+            >
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5">
               <div
@@ -132,6 +140,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+          </div>
         </nav>
 
         {/* Hero Content */}
@@ -148,14 +157,14 @@ export default function HomePage() {
 
             {/* Headline */}
             <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tight">
-              Master What Works{" "}
+              Make University{" "}
               <br className="hidden md:block" />
-              in{" "}
+              Life{" "}
               <span
                 className="inline-block px-5 py-1.5 rounded-2xl border border-white/20"
                 style={{ backgroundColor: "rgba(255,255,255,0.15)", backdropFilter: "blur(6px)" }}
               >
-                Schools.
+                Easier.
               </span>
             </h1>
 
@@ -163,7 +172,7 @@ export default function HomePage() {
             <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto">
               Your ultimate companion on the road to a{" "}
               <Link href="#" className="underline underline-offset-4 hover:text-white transition-colors" style={{ textDecorationColor: "#D97706" }}>
-                5.0 CGPA.
+                4.0 GPA.
               </Link>
             </p>
 
@@ -218,23 +227,21 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Search bar */}
-            <div className="flex gap-3">
-              <div className="flex-1 relative">
-                <input
-                  type="text"
-                  placeholder="Search your school materials..."
-                  className="w-full px-6 py-4 rounded-2xl text-base focus:outline-none focus:ring-2"
-                  style={{
-                    backgroundColor: "#F8FAFC",
-                    border: "1px solid #E2E8F0",
-                    color: "#1E293B",
-                  }}
-                />
-              </div>
+            {/* Search bar — button inside */}
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search your school materials..."
+                className="w-full pl-6 pr-40 py-4 rounded-2xl text-base focus:outline-none focus:ring-2"
+                style={{
+                  backgroundColor: "#F8FAFC",
+                  border: "1px solid #E2E8F0",
+                  color: "#1E293B",
+                }}
+              />
               <button
-                className="px-7 py-4 rounded-2xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap transition-all duration-200 hover:brightness-110 cursor-pointer"
-                style={{ backgroundColor: "#166534", color: "#FFFFFF", boxShadow: "0 4px 16px rgba(22,101,52,0.3)" }}
+                className="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2.5 rounded-full font-semibold text-sm flex items-center gap-2 whitespace-nowrap transition-all duration-200 hover:brightness-110 cursor-pointer"
+                style={{ backgroundColor: "#166534", color: "#FFFFFF", boxShadow: "0 4px 12px rgba(22,101,52,0.3)" }}
               >
                 Find Now
                 <FiArrowRight className="w-4 h-4" />
@@ -275,7 +282,7 @@ export default function HomePage() {
             {marqueeItems.map((partner, idx) => (
               <div
                 key={idx}
-                className="flex-shrink-0 h-14 flex items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                className="flex-shrink-0 h-14 flex items-center justify-center transition-all duration-300"
                 style={{ minWidth: "120px" }}
               >
                 <Image
@@ -389,7 +396,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ PREMIUM FOOTER ============ */}
-      <footer style={{ backgroundColor: "#0F172A" }}>
+      <footer style={{ backgroundColor: "#166534" }}>
         {/* Top footer */}
         <div className="max-w-6xl mx-auto px-4 py-16">
           <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
@@ -398,22 +405,22 @@ export default function HomePage() {
               <div className="flex items-center gap-2.5 mb-5">
                 <div
                   className="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-white text-base"
-                  style={{ backgroundColor: "#166534" }}
+                  style={{ backgroundColor: "rgba(255,255,255,0.15)" }}
                 >
                   K
                 </div>
                 <span className="font-bold text-white text-lg tracking-tight">KOMOT</span>
               </div>
-              <p className="text-sm leading-relaxed mb-6" style={{ color: "#94A3B8" }}>
+              <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.7)" }}>
                 The centralized digital platform for CUIB students. Access past questions, guides, and academic resources in one place.
               </p>
-              <div className="space-y-2.5 text-sm" style={{ color: "#64748B" }}>
+              <div className="space-y-2.5 text-sm" style={{ color: "rgba(255,255,255,0.6)" }}>
                 <div className="flex items-center gap-2">
-                  <FiMapPin className="w-4 h-4 flex-shrink-0" style={{ color: "#16A34A" }} />
+                  <FiMapPin className="w-4 h-4 flex-shrink-0" style={{ color: "#86efac" }} />
                   <span>Catholic University Institute of Buea, Cameroon</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <FiMail className="w-4 h-4 flex-shrink-0" style={{ color: "#16A34A" }} />
+                  <FiMail className="w-4 h-4 flex-shrink-0" style={{ color: "#86efac" }} />
                   <span>hello@komot.online</span>
                 </div>
               </div>
@@ -422,7 +429,7 @@ export default function HomePage() {
             {/* Link columns */}
             {Object.entries(footerLinks).map(([title, links]) => (
               <div key={title}>
-                <h4 className="font-semibold text-sm uppercase tracking-widest mb-5" style={{ color: "#CBD5E1", letterSpacing: "0.1em" }}>
+                <h4 className="font-semibold text-sm uppercase tracking-widest mb-5" style={{ color: "rgba(255,255,255,0.5)", letterSpacing: "0.1em" }}>
                   {title}
                 </h4>
                 <ul className="space-y-3">
@@ -432,7 +439,7 @@ export default function HomePage() {
                         href={link.href}
                         target={(link as any).target}
                         className="text-sm transition-colors duration-200 hover:text-white"
-                        style={{ color: "#64748B" }}
+                        style={{ color: "rgba(255,255,255,0.65)" }}
                       >
                         {link.label}
                       </Link>
@@ -445,14 +452,14 @@ export default function HomePage() {
         </div>
 
         {/* Divider */}
-        <div className="border-t" style={{ borderColor: "#1E293B" }} />
+        <div className="border-t" style={{ borderColor: "rgba(255,255,255,0.15)" }} />
 
         {/* Bottom bar */}
         <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm" style={{ color: "#475569" }}>
+          <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
             © {new Date().getFullYear()} CUIB IT Club. All rights reserved.
           </p>
-          <p className="text-sm" style={{ color: "#475569" }}>
+          <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
             Make university life easier. 🎓
           </p>
         </div>
