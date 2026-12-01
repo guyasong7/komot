@@ -66,7 +66,8 @@ export default function DashboardOverview() {
     setCheckingPaper(true);
     setPaperCheckResult(null);
     try {
-      const response = await fetch("http://3.80.78.2/api/question-bank/check-exists/", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://api.komot.online";
+      const response = await fetch(`${apiUrl}/api/question-bank/check-exists/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

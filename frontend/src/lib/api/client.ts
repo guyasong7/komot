@@ -2,7 +2,7 @@ import axios, { AxiosInstance, AxiosError } from "axios";
 import Cookies from "js-cookie";
 import type { AuthResponse, PaginatedResponse, ApiError } from "@/types/api";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.komot.online";
 
 class ApiClient {
   private client: AxiosInstance;

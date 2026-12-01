@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { FiArrowRight, FiUsers, FiBookOpen, FiFileText, FiCalendar, FiZap, FiCheckCircle, FiMail, FiPhone, FiMapPin } from "react-icons/fi";
+import { useStaggerIn, useSlideUp, useCardRevealOnScroll } from "@/lib/animations";
 
 const partners = [
   { name: "CUIB IT Club", logo: "/partners/cuib-it-club.png" },
@@ -64,6 +66,14 @@ const footerLinks = {
 };
 
 export default function HomePage() {
+  const heroRef = useRef<HTMLDivElement>(null);
+  const featuresRef = useRef<HTMLDivElement>(null);
+  const floatingCardRef = useRef<HTMLDivElement>(null);
+
+  useStaggerIn(heroRef, "[data-animate]", { delay: 0.15, stagger: 0.12 });
+  useSlideUp(floatingCardRef, { delay: 0.55, duration: 0.75, distance: 60 });
+  useCardRevealOnScroll(featuresRef, "[data-card]");
+
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#FFFFFF" }}>
       {/* ============ HERO ============ */}
@@ -147,10 +157,11 @@ export default function HomePage() {
         </nav>
 
         {/* Hero Content */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pb-32 pt-8">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pb-32 pt-8" ref={heroRef}>
           <div className="max-w-4xl mx-auto text-center space-y-8">
             {/* Badge */}
             <span
+              data-animate
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase"
               style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#DCFCE7" }}
             >
@@ -159,7 +170,7 @@ export default function HomePage() {
             </span>
 
             {/* Headline */}
-            <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tight">
+            <h1 data-animate className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tight">
               Make University{" "}
               <br className="hidden md:block" />
               Life{" "}
@@ -172,7 +183,7 @@ export default function HomePage() {
             </h1>
 
             {/* Subtext */}
-            <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto">
+            <p data-animate className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto">
               Your ultimate companion on the road to a{" "}
               <Link href="#" className="underline underline-offset-4 hover:text-white transition-colors" style={{ textDecorationColor: "#D97706" }}>
                 4.0 GPA.
@@ -180,7 +191,7 @@ export default function HomePage() {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <div data-animate className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
               <Link
                 href="/auth/register"
                 className="inline-flex items-center gap-2 bg-white px-8 py-3.5 rounded-full font-semibold text-base transition-all duration-200 hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
@@ -204,6 +215,7 @@ export default function HomePage() {
         {/* ── Floating Search Card (from screenshot) ── */}
         <div className="relative z-10 px-4 pb-0">
           <div
+            ref={floatingCardRef}
             className="max-w-3xl mx-auto rounded-t-3xl p-6 md:p-8"
             style={{
               backgroundColor: "#FFFFFF",
@@ -305,9 +317,10 @@ export default function HomePage() {
 
       {/* ============ FEATURES ============ */}
       <section className="py-24" style={{ backgroundColor: "#F8FAFC" }}>
-        <div className="max-w-6xl mx-auto px-4">
+        <div className="max-w-6xl mx-auto px-4" ref={featuresRef}>
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span
+              data-card
               className="inline-block text-xs font-bold tracking-widest uppercase mb-3"
               style={{ color: "#16A34A" }}
             >
@@ -325,6 +338,7 @@ export default function HomePage() {
             {features.map((f) => (
               <div
                 key={f.title}
+                data-card
                 className="rounded-2xl p-6 cursor-pointer transition-all duration-200 hover:-translate-y-1"
                 style={{
                   backgroundColor: "#FFFFFF",
