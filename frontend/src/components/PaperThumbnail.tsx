@@ -27,7 +27,7 @@ export default function PaperThumbnail({ paperId, getPdfUrl }: PaperThumbnailPro
         pdfjsLib.GlobalWorkerOptions.workerSrc =
           `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
 
-        const doc = await pdfjsLib.getDocument({ url, withCredentials: false }).promise;
+        const doc = await pdfjsLib.getDocument({ url, withCredentials: false, httpHeaders: {} }).promise;
         const page = await doc.getPage(1);
         const viewport = page.getViewport({ scale: 0.5 });
 

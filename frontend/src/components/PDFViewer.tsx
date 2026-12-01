@@ -46,6 +46,7 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
         const doc = await pdfjsLib.getDocument({
           url,
           withCredentials: false,
+          httpHeaders: {},
         }).promise;
 
         if (cancelled) return;
