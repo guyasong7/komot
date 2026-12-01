@@ -14,11 +14,49 @@ body {
   overflow-x: hidden;
 }
 
+:root {
+  --color-primary:       #166534;
+  --color-primary-50:    #F0FDF4;
+  --color-primary-100:   #DCFCE7;
+  --color-primary-700:   #15803D;
+  --color-primary-900:   #14532D;
+  --color-accent:        #16A34A;
+  --color-gold:          #D97706;
+  --color-neutral-50:    #F8FAFC;
+  --color-neutral-100:   #F1F5F9;
+  --color-neutral-600:   #475569;
+  --color-neutral-800:   #1E293B;
+  --color-border:        #E2E8F0;
+  --color-white:         #FFFFFF;
+  --font-jakarta:        var(--font-jakarta-sans), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-inter:          var(--font-inter-var), 'Inter', system-ui, sans-serif;
+  --shadow-sm:           0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:           0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:           0 10px 40px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+  --shadow-xl:           0 20px 60px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+}
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-family: var(--font-inter);
+  background-color: #FFFFFF;
+  color: var(--color-neutral-800);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-jakarta);
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
