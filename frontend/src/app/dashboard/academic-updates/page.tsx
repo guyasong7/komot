@@ -23,8 +23,22 @@ export default function AcademicUpdatesPage() {
 
   const fetchAnnouncements = async () => {
     try {
-      const response = await announcementsApi.listAnnouncements();
-      setAnnouncements(response.results);
+      let allAnnouncements: Announcement[] = [];
+      let currentPage = 1;
+      let hasNextPage = true;
+
+      while (hasNextPage) {
+        const response = await announcementsApi.listAnnouncements({ page: currentPage });
+        allAnnouncements = [...allAnnouncements, ...response.results];
+
+        if (response.next) {
+          currentPage++;
+        } else {
+          hasNextPage = false;
+        }
+      }
+
+      setAnnouncements(allAnnouncements);
     } catch (error) {
       console.error("Failed to load announcements:", error);
       toast.error("Failed to load academic updates");

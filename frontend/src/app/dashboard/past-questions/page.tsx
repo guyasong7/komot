@@ -1,22 +1,31 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { FiUpload, FiSearch, FiFilter, FiDownload, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText } from "react-icons/fi";
-import { questionBankApi } from "@/lib/api/endpoints";
-import type { QuestionPaper } from "@/types/api";
+import { FiUpload, FiSearch, FiFilter, FiDownload, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText, FiChevronDown } from "react-icons/fi";
+import { questionBankApi, schoolsApi } from "@/lib/api/endpoints";
+import type { QuestionPaper, School, Department } from "@/types/api";
 import { toast } from "sonner";
 import { useStaggerIn } from "@/lib/animations";
 
 export default function PastQuestionsPage() {
   const [papers, setPapers] = useState<QuestionPaper[]>([]);
+  const [filteredPapers, setFilteredPapers] = useState<QuestionPaper[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
+  const [filterModalOpen, setFilterModalOpen] = useState(false);
   const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [extracting, setExtracting] = useState(false);
   const [checkingDuplicate, setCheckingDuplicate] = useState(false);
   const [uploadStatus, setUploadStatus] = useState<"idle" | "checking" | "duplicate" | "ready" | "uploading" | "success">("idle");
   const [duplicateInfo, setDuplicateInfo] = useState<any>(null);
   const [extractedMetadata, setExtractedMetadata] = useState<any>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Filter states
+  const [schools, setSchools] = useState<School[]>([]);
+  const [selectedSchool, setSelectedSchool] = useState<string>("");
+  const [selectedDepartment, setSelectedDepartment] = useState<string>("");
+  const [selectedCourse, setSelectedCourse] = useState<string>("");
 
   const headerRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -25,13 +34,42 @@ export default function PastQuestionsPage() {
   useStaggerIn(listRef, "[data-card]", { delay: 0.2, stagger: 0.05 });
 
   useEffect(() => {
-    fetchPapers();
+    fetchAllPapers();
+    fetchSchools();
   }, []);
 
-  const fetchPapers = async () => {
+  useEffect(() => {
+    applyFilters();
+  }, [papers, searchQuery, selectedSchool, selectedDepartment, selectedCourse]);
+
+  const fetchSchools = async () => {
     try {
-      const response = await questionBankApi.listPapers();
-      setPapers(response.results);
+      const response = await schoolsApi.listSchools();
+      setSchools(response.results);
+    } catch (error) {
+      console.error("Failed to load schools:", error);
+    }
+  };
+
+  const fetchAllPapers = async () => {
+    try {
+      let allPapers: QuestionPaper[] = [];
+      let currentPage = 1;
+      let hasNextPage = true;
+
+      while (hasNextPage) {
+        const response = await questionBankApi.listPapers({ page: currentPage });
+        allPapers = [...allPapers, ...response.results];
+
+        if (response.next) {
+          currentPage++;
+        } else {
+          hasNextPage = false;
+        }
+      }
+
+      setPapers(allPapers);
+      setFilteredPapers(allPapers);
     } catch (error) {
       console.error("Failed to load papers:", error);
       toast.error("Failed to load past questions");
@@ -39,6 +77,68 @@ export default function PastQuestionsPage() {
       setLoading(false);
     }
   };
+
+  const applyFilters = () => {
+    let filtered = [...papers];
+
+    // Search filter
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(
+        (paper) =>
+          paper.course_code?.toLowerCase().includes(query) ||
+          paper.course_title?.toLowerCase().includes(query)
+      );
+    }
+
+    // School filter
+    if (selectedSchool) {
+      filtered = filtered.filter((paper) => paper.school_id === selectedSchool);
+    }
+
+    // Department filter
+    if (selectedDepartment) {
+      filtered = filtered.filter((paper) => paper.department_id === selectedDepartment);
+    }
+
+    // Course filter (by course code)
+    if (selectedCourse) {
+      filtered = filtered.filter((paper) => paper.course_code?.toLowerCase().includes(selectedCourse.toLowerCase()));
+    }
+
+    setFilteredPapers(filtered);
+  };
+
+  const clearFilters = () => {
+    setSelectedSchool("");
+    setSelectedDepartment("");
+    setSelectedCourse("");
+    setSearchQuery("");
+  };
+
+  const activeFiltersCount = [selectedSchool, selectedDepartment, selectedCourse].filter(Boolean).length;
+
+  // Get unique departments from filtered papers
+  const availableDepartments = Array.from(
+    new Set(
+      papers
+        .filter((p) => !selectedSchool || p.school_id === selectedSchool)
+        .map((p) => JSON.stringify({ id: p.department_id, name: p.department_name }))
+    )
+  )
+    .map((str) => JSON.parse(str))
+    .filter((d) => d.id && d.name);
+
+  // Get unique courses from filtered papers
+  const availableCourses = Array.from(
+    new Set(
+      papers
+        .filter((p) => (!selectedSchool || p.school_id === selectedSchool) && (!selectedDepartment || p.department_id === selectedDepartment))
+        .map((p) => JSON.stringify({ code: p.course_code, title: p.course_title }))
+    )
+  )
+    .map((str) => JSON.parse(str))
+    .filter((c) => c.code && c.title);
 
   const handleFileSelect = async (file: File) => {
     if (!file.type.includes("pdf")) {
@@ -157,7 +257,7 @@ export default function PastQuestionsPage() {
       toast.success("Paper uploaded successfully! Processing...");
 
       // Refresh list
-      await fetchPapers();
+      await fetchAllPapers();
 
       // Close modal after delay
       setTimeout(() => {
@@ -207,7 +307,8 @@ export default function PastQuestionsPage() {
                 Past Questions
               </h1>
               <p className="text-sm mt-1" style={{ color: "#64748B" }}>
-                {papers.length} papers available
+                {filteredPapers.length} of {papers.length} papers
+                {activeFiltersCount > 0 && ` (${activeFiltersCount} filter${activeFiltersCount > 1 ? "s" : ""} active)`}
               </p>
             </div>
             <button
@@ -231,6 +332,8 @@ export default function PastQuestionsPage() {
               <input
                 type="search"
                 placeholder="Search by course code or title..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm"
                 style={{
                   backgroundColor: "#F8FAFC",
@@ -241,39 +344,73 @@ export default function PastQuestionsPage() {
               />
             </div>
             <button
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors"
-              style={{ backgroundColor: "#F8FAFC", border: "1px solid #E2E8F0", color: "#475569" }}
+              onClick={() => setFilterModalOpen(true)}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors relative"
+              style={{
+                backgroundColor: activeFiltersCount > 0 ? "#F0FDF4" : "#F8FAFC",
+                border: activeFiltersCount > 0 ? "1px solid #DCFCE7" : "1px solid #E2E8F0",
+                color: activeFiltersCount > 0 ? "#166534" : "#475569",
+              }}
             >
               <FiFilter className="w-4 h-4" />
               Filter
+              {activeFiltersCount > 0 && (
+                <span
+                  className="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold"
+                  style={{ backgroundColor: "#166534", color: "#FFFFFF" }}
+                >
+                  {activeFiltersCount}
+                </span>
+              )}
             </button>
+            {activeFiltersCount > 0 && (
+              <button
+                onClick={clearFilters}
+                className="px-4 py-2.5 rounded-xl text-sm font-medium transition-colors"
+                style={{ backgroundColor: "#F8FAFC", border: "1px solid #E2E8F0", color: "#475569" }}
+              >
+                Clear
+              </button>
+            )}
           </div>
         </div>
       </div>
 
       {/* Papers Grid */}
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-8" ref={listRef}>
-        {papers.length === 0 ? (
+        {filteredPapers.length === 0 ? (
           <div className="text-center py-16">
             <FiFileText className="w-16 h-16 mx-auto mb-4" style={{ color: "#CBD5E1" }} />
             <h3 className="text-lg font-bold mb-2" style={{ color: "#475569" }}>
-              No papers yet
+              {papers.length === 0 ? "No papers yet" : "No papers match your filters"}
             </h3>
             <p className="text-sm mb-6" style={{ color: "#64748B" }}>
-              Be the first to upload a past question paper
+              {papers.length === 0
+                ? "Be the first to upload a past question paper"
+                : "Try adjusting your search or filters"}
             </p>
-            <button
-              onClick={() => setUploadModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all"
-              style={{ backgroundColor: "#166534", color: "#FFFFFF" }}
-            >
-              <FiUpload className="w-4 h-4" />
-              Upload Paper
-            </button>
+            {papers.length === 0 ? (
+              <button
+                onClick={() => setUploadModalOpen(true)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all"
+                style={{ backgroundColor: "#166534", color: "#FFFFFF" }}
+              >
+                <FiUpload className="w-4 h-4" />
+                Upload Paper
+              </button>
+            ) : (
+              <button
+                onClick={clearFilters}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all"
+                style={{ backgroundColor: "#166534", color: "#FFFFFF" }}
+              >
+                Clear Filters
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {papers.map((paper) => (
+            {filteredPapers.map((paper) => (
               <div
                 key={paper.id}
                 data-card
@@ -323,6 +460,143 @@ export default function PastQuestionsPage() {
           </div>
         )}
       </div>
+
+      {/* Filter Modal */}
+      {filterModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 relative" style={{ maxHeight: "90vh", overflowY: "auto" }}>
+            <button
+              onClick={() => setFilterModalOpen(false)}
+              className="absolute top-4 right-4 p-2 rounded-lg transition-colors"
+              style={{ color: "#64748B" }}
+            >
+              <FiX className="w-5 h-5" />
+            </button>
+
+            <h2 className="text-xl font-bold mb-6" style={{ color: "#1E293B", fontFamily: "var(--font-jakarta)" }}>
+              Filter Papers
+            </h2>
+
+            <div className="space-y-4">
+              {/* School Filter */}
+              <div>
+                <label className="block text-sm font-semibold mb-2" style={{ color: "#1E293B" }}>
+                  School
+                </label>
+                <select
+                  value={selectedSchool}
+                  onChange={(e) => {
+                    setSelectedSchool(e.target.value);
+                    setSelectedDepartment(""); // Reset dependent filters
+                    setSelectedCourse("");
+                  }}
+                  className="w-full px-4 py-2.5 rounded-xl text-sm"
+                  style={{
+                    backgroundColor: "#F8FAFC",
+                    border: "1px solid #E2E8F0",
+                    color: "#1E293B",
+                    outline: "none",
+                  }}
+                >
+                  <option value="">All Schools</option>
+                  {schools.map((school) => (
+                    <option key={school.id} value={school.id}>
+                      {school.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Department Filter */}
+              <div>
+                <label className="block text-sm font-semibold mb-2" style={{ color: "#1E293B" }}>
+                  Department
+                </label>
+                <select
+                  value={selectedDepartment}
+                  onChange={(e) => {
+                    setSelectedDepartment(e.target.value);
+                    setSelectedCourse(""); // Reset dependent filter
+                  }}
+                  disabled={!selectedSchool}
+                  className="w-full px-4 py-2.5 rounded-xl text-sm"
+                  style={{
+                    backgroundColor: "#F8FAFC",
+                    border: "1px solid #E2E8F0",
+                    color: "#1E293B",
+                    outline: "none",
+                    opacity: !selectedSchool ? 0.5 : 1,
+                  }}
+                >
+                  <option value="">All Departments</option>
+                  {availableDepartments.map((dept: any) => (
+                    <option key={dept.id} value={dept.id}>
+                      {dept.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Course Filter */}
+              <div>
+                <label className="block text-sm font-semibold mb-2" style={{ color: "#1E293B" }}>
+                  Course
+                </label>
+                <input
+                  type="text"
+                  value={selectedCourse}
+                  onChange={(e) => setSelectedCourse(e.target.value)}
+                  placeholder="Enter course code (e.g., CS101)"
+                  className="w-full px-4 py-2.5 rounded-xl text-sm"
+                  style={{
+                    backgroundColor: "#F8FAFC",
+                    border: "1px solid #E2E8F0",
+                    color: "#1E293B",
+                    outline: "none",
+                  }}
+                />
+                {availableCourses.length > 0 && (
+                  <div className="mt-2 max-h-40 overflow-y-auto space-y-1">
+                    {availableCourses.slice(0, 5).map((course: any, idx: number) => (
+                      <button
+                        key={idx}
+                        onClick={() => setSelectedCourse(course.code)}
+                        className="w-full text-left px-3 py-2 rounded-lg text-xs transition-colors"
+                        style={{
+                          backgroundColor: selectedCourse === course.code ? "#F0FDF4" : "#F8FAFC",
+                          color: "#475569",
+                        }}
+                      >
+                        <span className="font-semibold" style={{ color: "#166534" }}>{course.code}</span> - {course.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="flex gap-3 mt-6">
+              <button
+                onClick={() => {
+                  clearFilters();
+                  setFilterModalOpen(false);
+                }}
+                className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-colors"
+                style={{ backgroundColor: "#F1F5F9", color: "#475569" }}
+              >
+                Clear All
+              </button>
+              <button
+                onClick={() => setFilterModalOpen(false)}
+                className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+                style={{ backgroundColor: "#166534", color: "#FFFFFF" }}
+              >
+                Apply Filters
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Upload Modal */}
       {uploadModalOpen && (

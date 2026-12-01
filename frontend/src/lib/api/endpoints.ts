@@ -116,7 +116,7 @@ export const libraryApi = {
 
 // ============ Student Guides ============
 export const guidesApi = {
-  listGuides: (params?: { category__slug?: string; search?: string }) =>
+  listGuides: (params?: { category__slug?: string; search?: string; page?: number }) =>
     apiClient.get<PaginatedResponse<StudentGuide>>("/api/guides/", params),
 
   getGuide: (slug: string) =>

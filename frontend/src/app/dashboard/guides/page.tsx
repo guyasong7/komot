@@ -24,8 +24,22 @@ export default function StudentGuidesPage() {
 
   const fetchGuides = async () => {
     try {
-      const response = await guidesApi.listGuides();
-      setGuides(response.results);
+      let allGuides: StudentGuide[] = [];
+      let currentPage = 1;
+      let hasNextPage = true;
+
+      while (hasNextPage) {
+        const response = await guidesApi.listGuides({ page: currentPage });
+        allGuides = [...allGuides, ...response.results];
+
+        if (response.next) {
+          currentPage++;
+        } else {
+          hasNextPage = false;
+        }
+      }
+
+      setGuides(allGuides);
     } catch (error) {
       console.error("Failed to load guides:", error);
       toast.error("Failed to load student guides");
