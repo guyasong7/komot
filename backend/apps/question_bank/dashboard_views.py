@@ -36,12 +36,16 @@ class DashboardStatsView(APIView):
         recent_papers_data = []
         for paper in recent_papers:
             preview_url = None
-            if paper.document:
-                try:
-                    # django-storages automatically generates presigned URLs
+            try:
+                # Try new document field first, fallback to s3_key
+                if paper.document:
                     preview_url = paper.document.url
-                except Exception as e:
-                    print(f"Error generating preview URL: {e}")
+                elif paper.s3_key:
+                    # Fallback for papers not yet migrated
+                    from django.core.files.storage import default_storage
+                    preview_url = default_storage.url(paper.s3_key)
+            except Exception as e:
+                print(f"Error generating preview URL: {e}")
 
             recent_papers_data.append({
                 'id': str(paper.id),
