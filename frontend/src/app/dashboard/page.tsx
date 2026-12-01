@@ -282,40 +282,56 @@ export default function DashboardOverview() {
             aria-hidden="true"
           />
 
-          <div className="relative z-10">
+          <div className="relative z-10 space-y-1">
             <p
-              className="text-xs font-bold tracking-widest uppercase mb-2"
+              className="text-xs font-bold tracking-widest uppercase mb-3"
               style={{ color: "rgba(220,252,231,0.8)", letterSpacing: "0.12em" }}
               data-animate
             >
-              Dashboard
+              DASHBOARD
             </p>
             <h1
-              className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2"
+              className="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3"
               style={{ fontFamily: "var(--font-jakarta)" }}
               data-animate
             >
               Welcome back, {data.student.name.split(" ")[0]}!
             </h1>
-            <p className="text-white/75 text-sm mb-6" data-animate>
+            <p className="text-white/85 text-base leading-relaxed mb-6" data-animate>
               Make university life easier with KOMOT.
             </p>
 
             <div className="flex flex-wrap gap-3" data-animate>
-              <div
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium"
-                style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.9)" }}
-              >
-                <FiMapPin className="w-4 h-4" aria-hidden="true" />
-                {data.student.school}
-              </div>
-              <div
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium"
-                style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.9)" }}
-              >
-                <FiMonitor className="w-4 h-4" aria-hidden="true" />
-                {data.student.programme} &bull; {data.student.level}
-              </div>
+              {data.student.school && data.student.school !== "Not Set" && (
+                <div
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium"
+                  style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.9)" }}
+                >
+                  <FiMapPin className="w-4 h-4" aria-hidden="true" />
+                  {data.student.school}
+                </div>
+              )}
+              {data.student.programme && data.student.level &&
+               data.student.programme !== "Not Set" && data.student.level !== "Not Set" && (
+                <div
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium"
+                  style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.9)" }}
+                >
+                  <FiMonitor className="w-4 h-4" aria-hidden="true" />
+                  {data.student.programme} &bull; {data.student.level}
+                </div>
+              )}
+              {(!data.student.school || data.student.school === "Not Set" ||
+                !data.student.programme || data.student.programme === "Not Set") && (
+                <Link
+                  href="/dashboard/profile"
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold hover:brightness-110 transition-all"
+                  style={{ backgroundColor: "rgba(255,255,255,0.2)", color: "#FFFFFF" }}
+                >
+                  <FiAlertCircle className="w-4 h-4" aria-hidden="true" />
+                  Complete your profile
+                </Link>
+              )}
             </div>
           </div>
         </div>
