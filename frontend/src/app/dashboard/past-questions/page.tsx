@@ -2,13 +2,14 @@
 
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import Cookies from "js-cookie";
-import { FiUpload, FiSearch, FiFilter, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText, FiLock, FiTrash2 } from "react-icons/fi";
+import { FiUpload, FiSearch, FiFilter, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText, FiTrash2 } from "react-icons/fi";
 import { questionBankApi, schoolsApi } from "@/lib/api/endpoints";
 import type { QuestionPaper, School } from "@/types/api";
 import { toast } from "sonner";
 import { useStaggerIn } from "@/lib/animations";
 
 const PDFViewer = lazy(() => import("@/components/PDFViewer"));
+const PaperThumbnail = lazy(() => import("@/components/PaperThumbnail"));
 
 type UploadEntry = {
   id: string;
@@ -303,6 +304,12 @@ export default function PastQuestionsPage() {
     }
   };
 
+  // Used by PaperThumbnail to get a signed URL for a given paper id
+  const getPdfUrl = async (id: string): Promise<string> => {
+    const result = await questionBankApi.downloadPaper(id);
+    return result.url;
+  };
+
   const readyCount = uploadEntries.filter((e) => e.status === "ready").length;
   const doneCount = uploadEntries.filter((e) => e.status === "done").length;
   const duplicateCount = uploadEntries.filter((e) => e.status === "duplicate").length;
@@ -444,47 +451,39 @@ export default function PastQuestionsPage() {
               <div
                 key={paper.id}
                 data-card
-                className="rounded-2xl p-5 border transition-all duration-200 hover:shadow-lg"
+                className="rounded-2xl border overflow-hidden transition-all duration-200 hover:shadow-lg cursor-pointer group"
                 style={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0" }}
+                onClick={() => handlePreview(paper)}
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex-1">
-                    <p className="text-xs font-bold tracking-wider uppercase mb-1" style={{ color: "#16A34A" }}>
-                      {paper.course_code || "N/A"}
-                    </p>
-                    <h3 className="font-bold text-base leading-tight" style={{ color: "#1E293B" }}>
-                      {paper.course_title || "Untitled Paper"}
-                    </h3>
-                  </div>
-                </div>
+                {/* Thumbnail */}
+                <Suspense fallback={
+                  <div className="w-full h-36 animate-pulse" style={{ backgroundColor: "#F1F5F9" }} />
+                }>
+                  <PaperThumbnail paperId={paper.id} getPdfUrl={getPdfUrl} />
+                </Suspense>
 
-                <div className="space-y-2 mb-4">
-                  <div className="flex items-center gap-2 text-xs" style={{ color: "#64748B" }}>
-                    <span>Year: {paper.academic_year_name || "N/A"}</span>
-                    <span>•</span>
-                    <span>Semester: {paper.semester_name || "N/A"}</span>
-                  </div>
-                  <p className="text-xs" style={{ color: "#94A3B8" }}>
-                    {paper.school_name || "No school"} • {paper.department_name || "No department"}
+                {/* Info */}
+                <div className="p-4">
+                  <p className="text-xs font-bold tracking-wider uppercase mb-0.5" style={{ color: "#16A34A" }}>
+                    {paper.course_code || "N/A"}
                   </p>
-                </div>
+                  <h3 className="font-bold text-sm leading-tight mb-2 line-clamp-2" style={{ color: "#1E293B" }}>
+                    {paper.course_title || "Untitled Paper"}
+                  </h3>
+                  <div className="flex items-center gap-1.5 text-xs mb-3" style={{ color: "#94A3B8" }}>
+                    <span>{paper.academic_year_name || "N/A"}</span>
+                    <span>•</span>
+                    <span className="truncate">{paper.school_name || "N/A"}</span>
+                  </div>
 
-                <div className="flex items-center gap-2">
                   <button
-                    onClick={() => handlePreview(paper)}
-                    className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+                    onClick={(e) => { e.stopPropagation(); handlePreview(paper); }}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all group-hover:brightness-110"
                     style={{ backgroundColor: "#166534", color: "#FFFFFF" }}
                   >
                     <FiEye className="w-4 h-4" />
-                    View Paper
+                    View
                   </button>
-                  <div
-                    className="flex items-center justify-center px-3 py-2 rounded-lg text-xs"
-                    style={{ backgroundColor: "#F1F5F9", color: "#94A3B8" }}
-                    title="Downloading is disabled"
-                  >
-                    <FiLock className="w-3.5 h-3.5" />
-                  </div>
                 </div>
               </div>
             ))}

@@ -92,6 +92,8 @@ export interface QuestionPaper {
   download_count: number;
   created_at: string;
   approved_at: string | null;
+  preview_url: string | null;
+  thumbnail_url: string | null;
 }
 
 export interface ReferenceMaterial {
