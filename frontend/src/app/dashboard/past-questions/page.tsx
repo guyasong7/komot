@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
+import Cookies from "js-cookie";
 import { FiUpload, FiSearch, FiFilter, FiEye, FiX, FiCheck, FiAlertCircle, FiFileText, FiLock, FiTrash2 } from "react-icons/fi";
 import { questionBankApi, schoolsApi } from "@/lib/api/endpoints";
 import type { QuestionPaper, School } from "@/types/api";
@@ -234,7 +235,7 @@ export default function PastQuestionsPage() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+          Authorization: `Bearer ${Cookies.get("access_token") || ""}`,
         },
         body: JSON.stringify({ course_code: entry.courseCode, year: entry.year, semester: entry.semester }),
       });
