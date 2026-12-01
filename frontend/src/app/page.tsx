@@ -88,35 +88,37 @@ export default function HomePage() {
           aria-hidden="true"
         />
 
-        {/* ── Navbar (wider, centered pill) ── */}
+        {/* ── Navbar (wider, centered white pill) ── */}
         <nav className="relative z-10 w-full px-6 py-5">
           <div className="max-w-6xl mx-auto">
             <div
               className="flex items-center justify-between px-6 py-3 rounded-full"
               style={{
-                backgroundColor: "rgba(255,255,255,0.12)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid rgba(255,255,255,0.25)",
+                backgroundColor: "#FFFFFF",
+                boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
               }}
             >
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5">
               <div
                 className="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-white text-base"
-                style={{ backgroundColor: "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)" }}
+                style={{ backgroundColor: "#166534" }}
               >
                 K
               </div>
-              <span className="font-bold text-white text-lg tracking-tight">KOMOT</span>
+              <span className="font-bold text-lg tracking-tight" style={{ color: "#1E293B" }}>KOMOT</span>
             </Link>
 
             {/* Nav links — hidden on mobile */}
-            <div className="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+            <div className="hidden md:flex items-center gap-8 text-sm font-medium" style={{ color: "#475569" }}>
               {["Past Questions", "Student Guides", "Academic Updates"].map((item) => (
                 <Link
                   key={item}
                   href={item === "Past Questions" ? "/dashboard/past-questions" : item === "Student Guides" ? "/dashboard/guides" : "/dashboard/academic-updates"}
-                  className="hover:text-white transition-colors duration-200"
+                  className="transition-colors duration-200"
+                  style={{ color: "#475569" }}
+                  onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.color = "#166534"}
+                  onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.color = "#475569"}
                 >
                   {item}
                 </Link>
@@ -127,14 +129,15 @@ export default function HomePage() {
             <div className="flex items-center gap-3">
               <Link
                 href="/auth/login"
-                className="hidden md:block text-sm font-semibold text-white/90 hover:text-white transition-colors"
+                className="hidden md:block text-sm font-semibold transition-colors"
+                style={{ color: "#475569" }}
               >
                 Sign In
               </Link>
               <Link
                 href="/auth/register"
                 className="text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 hover:shadow-lg hover:-translate-y-px cursor-pointer"
-                style={{ backgroundColor: "#16A34A", color: "#FFFFFF", boxShadow: "0 4px 14px rgba(22,163,74,0.4)" }}
+                style={{ backgroundColor: "#166534", color: "#FFFFFF", boxShadow: "0 4px 14px rgba(22,101,52,0.3)" }}
               >
                 Get Started
               </Link>
@@ -207,13 +210,8 @@ export default function HomePage() {
               boxShadow: "0 -8px 40px rgba(20,83,45,0.2), 0 24px 60px rgba(0,0,0,0.12)",
             }}
           >
-            {/* Top row: community badge + category pills */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
-              <div className="flex items-center gap-2 text-sm">
-                <FiUsers className="w-5 h-5" style={{ color: "#166534" }} />
-                <span className="font-semibold tracking-wide" style={{ color: "#475569" }}>COMMUNITY</span>
-                <span className="font-bold" style={{ color: "#166534" }}>25k+ Active</span>
-              </div>
+            {/* Top row: category pills only */}
+            <div className="flex items-center justify-between gap-4 mb-5">
               <div className="flex gap-2">
                 {["Exam Prep", "University"].map((cat) => (
                   <span
@@ -227,12 +225,12 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Search bar — button inside */}
+            {/* Search bar — button inside, rounded-full */}
             <div className="relative">
               <input
                 type="text"
                 placeholder="Search your school materials..."
-                className="w-full pl-6 pr-40 py-4 rounded-2xl text-base focus:outline-none focus:ring-2"
+                className="w-full pl-6 pr-40 py-4 rounded-full text-base focus:outline-none focus:ring-2"
                 style={{
                   backgroundColor: "#F8FAFC",
                   border: "1px solid #E2E8F0",
