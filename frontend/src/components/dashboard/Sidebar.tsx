@@ -26,7 +26,11 @@ const menuItems = [
   { icon: FiSettings, label: "Settings",          href: "/dashboard/settings" },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  onCollapseChange?: (collapsed: boolean) => void;
+}
+
+export default function Sidebar({ onCollapseChange }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const sidebarRef = useRef<HTMLElement>(null);
@@ -92,7 +96,11 @@ export default function Sidebar() {
 
         {/* Collapse toggle */}
         <button
-          onClick={() => setCollapsed((v) => !v)}
+          onClick={() => {
+            const next = !collapsed;
+            setCollapsed(next);
+            onCollapseChange?.(next);
+          }}
           className="ml-auto flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-colors duration-200 cursor-pointer"
           style={{ backgroundColor: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)" }}
           onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(255,255,255,0.18)"; }}

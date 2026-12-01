@@ -10,8 +10,8 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-  // Close mobile sidebar on route change
   useEffect(() => {
     setMobileSidebarOpen(false);
   }, []);
@@ -20,20 +20,18 @@ export default function DashboardLayout({
     <div className="min-h-screen" style={{ backgroundColor: "#F8FAFC" }}>
       {/* Desktop sidebar — always visible ≥ lg */}
       <div className="hidden lg:block">
-        <Sidebar />
+        <Sidebar onCollapseChange={setSidebarCollapsed} />
       </div>
 
       {/* Mobile sidebar drawer */}
       {mobileSidebarOpen && (
         <>
-          {/* Backdrop */}
           <div
             className="fixed inset-0 z-40 lg:hidden"
             style={{ backgroundColor: "rgba(0,0,0,0.45)", backdropFilter: "blur(2px)" }}
             onClick={() => setMobileSidebarOpen(false)}
             aria-hidden="true"
           />
-          {/* Drawer */}
           <div className="fixed left-0 top-0 h-screen z-50 lg:hidden">
             <Sidebar />
           </div>
@@ -50,17 +48,11 @@ export default function DashboardLayout({
             className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{ backgroundColor: "#166534" }}
           >
-            <span
-              className="font-extrabold text-sm text-white"
-              style={{ fontFamily: "var(--font-jakarta)" }}
-            >
+            <span className="font-extrabold text-sm text-white" style={{ fontFamily: "var(--font-jakarta)" }}>
               K
             </span>
           </div>
-          <span
-            className="font-extrabold text-base tracking-tight"
-            style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}
-          >
+          <span className="font-extrabold text-base tracking-tight" style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}>
             KOMOT
           </span>
         </div>
@@ -74,16 +66,16 @@ export default function DashboardLayout({
         </button>
       </div>
 
-      {/* Main content — offset for sidebar on desktop */}
+      {/* Main content — margin tracks sidebar width */}
       <main
-        className="lg:transition-all lg:duration-300"
-        style={{ marginLeft: "var(--sidebar-offset, 0)" }}
+        className="transition-all duration-300"
+        style={{
+          marginLeft: 0,
+        }}
       >
-        {/* We use a CSS custom property set by a client wrapper instead of
-            hardcoding 256px so it reacts to collapse. For now default offset: */}
         <style>{`
           @media (min-width: 1024px) {
-            main { margin-left: 256px; }
+            main { margin-left: ${sidebarCollapsed ? "72px" : "256px"}; }
           }
         `}</style>
         {children}
