@@ -155,6 +155,32 @@ export interface GuideAttachment {
   file_size: number;
 }
 
+export interface DashboardStats {
+  total_papers: number;
+  recent_papers: Array<{
+    id: string;
+    code: string;
+    title: string;
+    year: string;
+    school: string;
+    downloads: number;
+    preview_url: string | null;
+  }>;
+  popular_papers: Array<{
+    id: string;
+    code: string;
+    title: string;
+    downloads: number;
+  }>;
+  student: {
+    matricule: string;
+    name: string;
+    school: string;
+    programme: string;
+    level: string;
+  };
+}
+
 // API Response wrappers
 export interface PaginatedResponse<T> {
   count: number;

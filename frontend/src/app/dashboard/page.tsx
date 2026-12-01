@@ -21,37 +21,11 @@ import {
   FiCheckCircle
 } from "react-icons/fi";
 import { questionBankApi } from "@/lib/api/endpoints";
+import type { DashboardStats } from "@/types/api";
 import { toast } from "sonner";
 
-interface DashboardData {
-  total_papers: number;
-  recent_papers: Array<{
-    id: string;
-    code: string;
-    title: string;
-    year: string;
-    school: string;
-    downloads: number;
-    preview_url: string | null;
-    s3_key: string | null;
-  }>;
-  popular_papers: Array<{
-    id: string;
-    code: string;
-    title: string;
-    downloads: number;
-  }>;
-  student: {
-    matricule: string;
-    name: string;
-    school: string;
-    programme: string;
-    level: string;
-  };
-}
-
 export default function DashboardOverview() {
-  const [data, setData] = useState<DashboardData | null>(null);
+  const [data, setData] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [checkingPaper, setCheckingPaper] = useState(false);
