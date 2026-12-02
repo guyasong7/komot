@@ -39,7 +39,7 @@ export default function Navigation() {
               className="font-bold text-base"
               style={{ color: "#FFFFFF", fontFamily: "var(--font-jakarta)" }}
             >
-              K
+              M
             </span>
           </div>
           <span

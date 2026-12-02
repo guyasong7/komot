@@ -84,7 +84,7 @@ export default function LoginPage() {
                 className="font-extrabold text-xl text-white"
                 style={{ fontFamily: "var(--font-jakarta)" }}
               >
-                K
+                M
               </span>
             </div>
             <span

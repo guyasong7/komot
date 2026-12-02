@@ -49,7 +49,7 @@ export default function DashboardLayout({
             style={{ backgroundColor: "#166534" }}
           >
             <span className="font-extrabold text-sm text-white" style={{ fontFamily: "var(--font-jakarta)" }}>
-              K
+              M
             </span>
           </div>
           <span className="font-extrabold text-base tracking-tight" style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}>

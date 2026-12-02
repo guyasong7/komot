@@ -81,7 +81,7 @@ export default function Sidebar({ onCollapseChange }: SidebarProps) {
               className="font-extrabold text-base text-white"
               style={{ fontFamily: "var(--font-jakarta)" }}
             >
-              K
+              M
             </span>
           </div>
           {!collapsed && (

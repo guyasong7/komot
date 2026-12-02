@@ -114,7 +114,7 @@ export default function HomePage() {
                   className="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-white text-sm"
                   style={{ backgroundColor: "#166534" }}
                 >
-                  K
+                  M
                 </div>
                 <span className="font-bold text-base tracking-tight" style={{ color: "#1E293B" }}>myCUIB</span>
               </Link>
@@ -417,7 +417,7 @@ export default function HomePage() {
                   className="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-white text-sm"
                   style={{ backgroundColor: "rgba(255,255,255,0.15)" }}
                 >
-                  K
+                  M
                 </div>
                 <span className="font-bold text-white text-base tracking-tight">myCUIB</span>
               </div>
