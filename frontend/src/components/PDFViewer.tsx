@@ -21,10 +21,12 @@ interface PDFViewerProps {
 
 export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const canvasWrapperRef = useRef<HTMLDivElement>(null);
   const [pdf, setPdf] = useState<any>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-  const [scale, setScale] = useState(1.2);
+  const [scale, setScale] = useState(1.5);
+  const [fitToWidth, setFitToWidth] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -68,7 +70,7 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
 
   // Render page whenever pdf/page/scale changes
   useEffect(() => {
-    if (!pdf || !canvasRef.current) return;
+    if (!pdf || !canvasRef.current || !canvasWrapperRef.current) return;
 
     const renderPage = async () => {
       if (rendering) {
@@ -78,14 +80,23 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
 
       try {
         const page = await pdf.getPage(currentPage);
-        const viewport = page.getViewport({ scale });
+        const wrapperWidth = canvasWrapperRef.current!.clientWidth;
+
+        // Calculate scale based on fit-to-width
+        let effectiveScale = scale;
+        if (fitToWidth) {
+          const viewport = page.getViewport({ scale: 1 });
+          effectiveScale = (wrapperWidth - 32) / viewport.width; // 32px padding
+        }
+
+        const viewport = page.getViewport({ scale: effectiveScale });
         const canvas = canvasRef.current!;
         const ctx = canvas.getContext("2d")!;
 
         canvas.height = viewport.height;
         canvas.width = viewport.width;
 
-        const task = page.render({ canvasContext: ctx, viewport });
+        const task = page.render({ canvasContext: ctx as any, viewport });
         renderTaskRef.current = task;
         await task.promise;
         setRendering(false);
@@ -98,7 +109,7 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
     };
 
     renderPage();
-  }, [pdf, currentPage, scale]);
+  }, [pdf, currentPage, scale, fitToWidth]);
 
   // Block context menu on canvas
   const blockContextMenu = useCallback((e: React.MouseEvent) => {
@@ -107,8 +118,9 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
 
   const prevPage = () => setCurrentPage((p) => Math.max(1, p - 1));
   const nextPage = () => setCurrentPage((p) => Math.min(totalPages, p + 1));
-  const zoomIn = () => setScale((s) => Math.min(3.0, parseFloat((s + 0.2).toFixed(1))));
-  const zoomOut = () => setScale((s) => Math.max(0.5, parseFloat((s - 0.2).toFixed(1))));
+  const zoomIn = () => { setFitToWidth(false); setScale((s) => Math.min(3.0, parseFloat((s + 0.3).toFixed(1)))); };
+  const zoomOut = () => { setFitToWidth(false); setScale((s) => Math.max(0.6, parseFloat((s - 0.3).toFixed(1)))); };
+  const toggleFitToWidth = () => setFitToWidth(!fitToWidth);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -128,6 +140,7 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
       if (e.key === "Escape") onClose();
       if (e.key === "+" || e.key === "=") zoomIn();
       if (e.key === "-") zoomOut();
+      if (e.key === "w" || e.key === "W") toggleFitToWidth();
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
@@ -166,8 +179,8 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
           >
             <FiZoomOut className="w-4 h-4" />
           </button>
-          <span className="text-xs font-mono text-slate-400 w-10 text-center">
-            {Math.round(scale * 100)}%
+          <span className="text-xs font-mono text-slate-400 w-14 text-center">
+            {fitToWidth ? "Fit" : `${Math.round(scale * 100)}%`}
           </span>
           <button
             onClick={zoomIn}
@@ -175,6 +188,21 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
             title="Zoom in (+)"
           >
             <FiZoomIn className="w-4 h-4" />
+          </button>
+
+          <div className="w-px h-5 mx-1" style={{ backgroundColor: "#334155" }} />
+
+          {/* Fit to width */}
+          <button
+            onClick={toggleFitToWidth}
+            className={`px-2.5 py-2 rounded-lg transition-colors text-xs font-medium ${
+              fitToWidth
+                ? "bg-green-700 text-white"
+                : "text-slate-400 hover:text-white hover:bg-slate-700"
+            }`}
+            title="Fit to width (W)"
+          >
+            W
           </button>
 
           <div className="w-px h-5 mx-1" style={{ backgroundColor: "#334155" }} />
@@ -224,8 +252,8 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
 
       {/* ── PDF canvas area ── */}
       <div
-        className="flex-1 overflow-auto flex items-start justify-center py-6 px-4"
-        style={{ backgroundColor: "#1a1a2e" }}
+        className="flex-1 overflow-auto flex items-center justify-center"
+        style={{ backgroundColor: "#0F172A" }}
       >
         {loading && (
           <div className="flex items-center justify-center h-full w-full">
@@ -248,16 +276,26 @@ export default function PDFViewer({ url, title, courseCode, onClose }: PDFViewer
 
         {!loading && !error && (
           <div
-            className="relative shadow-2xl rounded"
-            onContextMenu={blockContextMenu}
-            style={{ userSelect: "none", WebkitUserSelect: "none" } as React.CSSProperties}
+            ref={canvasWrapperRef}
+            className="relative p-4"
+            style={{
+              maxWidth: fitToWidth ? "100%" : "auto",
+              width: fitToWidth ? "100%" : "auto",
+            }}
           >
             {rendering && (
-              <div className="absolute inset-0 flex items-center justify-center rounded bg-black/30 z-10">
+              <div className="absolute inset-0 flex items-center justify-center rounded bg-black/40 z-10 pointer-events-none">
                 <div className="w-8 h-8 border-3 border-green-500 border-t-transparent rounded-full animate-spin" />
               </div>
             )}
-            <canvas ref={canvasRef} className="block rounded" />
+            <canvas
+              ref={canvasRef}
+              className="block mx-auto shadow-2xl rounded"
+              style={{
+                maxWidth: "100%",
+                height: "auto",
+              }}
+            />
           </div>
         )}
       </div>
