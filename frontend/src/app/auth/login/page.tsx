@@ -91,7 +91,7 @@ export default function LoginPage() {
               className="font-extrabold text-xl text-white tracking-tight"
               style={{ fontFamily: "var(--font-jakarta)" }}
             >
-              KOMOT
+              myCUIB
             </span>
           </Link>
         </div>
@@ -153,9 +153,9 @@ export default function LoginPage() {
               className="w-10 h-10 rounded-full flex items-center justify-center"
               style={{ backgroundColor: "#166534" }}
             >
-              <span className="font-extrabold text-white" style={{ fontFamily: "var(--font-jakarta)" }}>K</span>
+              <span className="font-extrabold text-white" style={{ fontFamily: "var(--font-jakarta)" }}>M</span>
             </div>
-            <span className="font-extrabold text-lg tracking-tight" style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}>KOMOT</span>
+            <span className="font-extrabold text-lg tracking-tight" style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}>myCUIB</span>
           </div>
 
           <div data-animate>
@@ -292,7 +292,7 @@ export default function LoginPage() {
           {/* Divider */}
           <div data-animate className="flex items-center gap-3 my-6">
             <div className="flex-1 h-px" style={{ backgroundColor: "#E2E8F0" }} />
-            <span className="text-xs" style={{ color: "#94A3B8" }}>New to KOMOT?</span>
+            <span className="text-xs" style={{ color: "#94A3B8" }}>New to myCUIB?</span>
             <div className="flex-1 h-px" style={{ backgroundColor: "#E2E8F0" }} />
           </div>
 

@@ -46,7 +46,7 @@ export default function Navigation() {
             className="font-bold text-sm tracking-tight hidden sm:block"
             style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}
           >
-            KOMOT
+            myCUIB
           </span>
         </Link>
 

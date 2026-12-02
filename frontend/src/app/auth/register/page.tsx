@@ -137,9 +137,9 @@ export default function RegisterPage() {
               className="w-11 h-11 rounded-xl flex items-center justify-center"
               style={{ backgroundColor: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.2)" }}
             >
-              <span className="font-extrabold text-xl text-white" style={{ fontFamily: "var(--font-jakarta)" }}>K</span>
+              <span className="font-extrabold text-xl text-white" style={{ fontFamily: "var(--font-jakarta)" }}>M</span>
             </div>
-            <span className="font-extrabold text-xl text-white tracking-tight" style={{ fontFamily: "var(--font-jakarta)" }}>KOMOT</span>
+            <span className="font-extrabold text-xl text-white tracking-tight" style={{ fontFamily: "var(--font-jakarta)" }}>myCUIB</span>
           </Link>
         </div>
 
@@ -192,9 +192,9 @@ export default function RegisterPage() {
           {/* Mobile logo */}
           <div className="flex items-center gap-3 mb-8 lg:hidden" data-animate>
             <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: "#166534" }}>
-              <span className="font-extrabold text-white" style={{ fontFamily: "var(--font-jakarta)" }}>K</span>
+              <span className="font-extrabold text-white" style={{ fontFamily: "var(--font-jakarta)" }}>M</span>
             </div>
-            <span className="font-extrabold text-lg tracking-tight" style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}>KOMOT</span>
+            <span className="font-extrabold text-lg tracking-tight" style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}>myCUIB</span>
           </div>
 
           <div data-animate>

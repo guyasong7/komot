@@ -1,4 +1,4 @@
-// KOMOT API Types
+// myCUIB API Types
 // Matches Django backend models
 
 export interface User {

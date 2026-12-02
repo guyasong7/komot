@@ -53,7 +53,7 @@ export default function DashboardLayout({
             </span>
           </div>
           <span className="font-extrabold text-base tracking-tight" style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}>
-            KOMOT
+            myCUIB
           </span>
         </div>
         <button

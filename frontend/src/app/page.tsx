@@ -116,7 +116,7 @@ export default function HomePage() {
                 >
                   K
                 </div>
-                <span className="font-bold text-base tracking-tight" style={{ color: "#1E293B" }}>KOMOT</span>
+                <span className="font-bold text-base tracking-tight" style={{ color: "#1E293B" }}>myCUIB</span>
               </Link>
 
               {/* Nav links — hidden on mobile */}
@@ -322,7 +322,7 @@ export default function HomePage() {
               className="inline-block text-xs font-bold tracking-widest uppercase mb-3"
               style={{ color: "#16A34A" }}
             >
-              WHY KOMOT
+              WHY myCUIB
             </span>
             <h2 className="text-2xl md:text-4xl font-bold tracking-tight mb-3" style={{ color: "#1E293B" }}>
               Everything You Need to Excel at CUIB
@@ -390,7 +390,7 @@ export default function HomePage() {
                 Ready to make university life easier?
               </h2>
               <p className="text-white/85 text-sm md:text-lg max-w-xl mx-auto">
-                Join thousands of CUIB students already using KOMOT to stay ahead.
+                Join thousands of CUIB students already using myCUIB to stay ahead.
               </p>
               <Link
                 href="/auth/register"
@@ -419,7 +419,7 @@ export default function HomePage() {
                 >
                   K
                 </div>
-                <span className="font-bold text-white text-base tracking-tight">KOMOT</span>
+                <span className="font-bold text-white text-base tracking-tight">myCUIB</span>
               </div>
               <p className="text-xs md:text-sm leading-relaxed mb-4" style={{ color: "rgba(255,255,255,0.7)" }}>
                 The centralized digital platform for CUIB students. Access past questions, guides, and academic resources in one place.

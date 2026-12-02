@@ -17,9 +17,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "KOMOT - Make University Life Easier",
+  title: "myCUIB - Make University Life Easier",
   description:
-    "KOMOT - Your centralized digital platform for CUIB academic resources, past questions, student guides and more. Powered by CUIB IT Club.",
+    "myCUIB - Your centralized digital platform for CUIB academic resources, past questions, student guides and more. Powered by CUIB IT Club.",
   icons: {
     icon: [
       { url: '/favicon.ico' },

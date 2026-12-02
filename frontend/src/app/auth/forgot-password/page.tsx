@@ -59,10 +59,10 @@ export default function ForgotPasswordPage() {
             className="w-10 h-10 rounded-xl flex items-center justify-center"
             style={{ backgroundColor: "#166534" }}
           >
-            <span className="font-extrabold text-white" style={{ fontFamily: "var(--font-jakarta)" }}>K</span>
+            <span className="font-extrabold text-white" style={{ fontFamily: "var(--font-jakarta)" }}>M</span>
           </div>
           <span className="font-extrabold text-lg tracking-tight" style={{ color: "#166534", fontFamily: "var(--font-jakarta)" }}>
-            KOMOT
+            myCUIB
           </span>
         </div>
 

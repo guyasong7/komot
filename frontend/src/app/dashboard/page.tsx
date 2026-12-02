@@ -245,7 +245,7 @@ export default function DashboardOverview() {
               Welcome back, {data.student.name.split(" ")[0]}!
             </h1>
             <p className="text-white/85 text-base leading-relaxed mb-6" data-animate>
-              Make university life easier with KOMOT.
+              Make university life easier with myCUIB.
             </p>
 
             <div className="flex flex-wrap gap-3" data-animate>

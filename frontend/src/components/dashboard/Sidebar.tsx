@@ -71,7 +71,7 @@ export default function Sidebar({ onCollapseChange }: SidebarProps) {
         <Link
           href="/dashboard"
           className="flex items-center gap-3 flex-shrink-0 min-w-0"
-          aria-label="KOMOT home"
+          aria-label="myCUIB home"
         >
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -89,7 +89,7 @@ export default function Sidebar({ onCollapseChange }: SidebarProps) {
               className="font-extrabold text-lg text-white tracking-tight whitespace-nowrap"
               style={{ fontFamily: "var(--font-jakarta)" }}
             >
-              KOMOT
+              myCUIB
             </span>
           )}
         </Link>
